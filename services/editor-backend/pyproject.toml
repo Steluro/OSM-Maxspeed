@@ -1,11 +1,17 @@
-# Workspace root: holds shared tooling config and dev dependencies.
-# Each service is a member package under its own directory.
-
-[tool.uv.workspace]
-members = [
-    "stats",
-    "editor",
+[project]
+name = "maxspeed-editor"
+version = "0.1.0"
+description = "Editing API to speed up completion of maxspeed tags."
+readme = "README.md"
+authors = [
+    { name = "Aloïs VINCENT", email = "alois.vincent@imt-atlantique.net" }
 ]
+requires-python = ">=3.12"
+dependencies = []
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
@@ -18,7 +24,7 @@ dev = [
 [tool.ruff]
 line-length = 100
 target-version = "py312"
-src = ["*/src"]
+src = ["src"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "N", "D", "ANN", "SIM", "RUF"]
@@ -27,12 +33,11 @@ select = ["E", "F", "W", "I", "B", "UP", "N", "D", "ANN", "SIM", "RUF"]
 convention = "google"
 
 [tool.ruff.lint.per-file-ignores]
-"*/tests/**" = ["ANN", "D100", "D104"]
+"tests/**" = ["ANN", "D100", "D104"]
 
 [tool.mypy]
 strict = true
-plugins = ["pydantic.mypy"]
 
 [tool.pytest.ini_options]
-testpaths = ["*/tests"]
+testpaths = ["tests"]
 addopts = ["--import-mode=importlib"]
