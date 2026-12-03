@@ -25,4 +25,4 @@ async def healthcheck() -> HealthResponse:
     Returns:
         A ``HealthResponse`` indicating the service is healthy.
     """
-    return HealthResponse(status="ok", message="Service en ligne.")
+    return HealthResponse(status="ok", message="Service online.")
