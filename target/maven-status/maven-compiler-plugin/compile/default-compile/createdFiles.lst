@@ -1,7 +1,0 @@
-com\maxspeed\app\model\GZIPExport$GZIPExportBuilder.class
-com\maxspeed\app\client\WebClientConfig.class
-com\maxspeed\app\model\GZIPExport.class
-com\maxspeed\app\service\GeofabrikService.class
-com\maxspeed\app\Application.class
-com\maxspeed\app\client\GeofabrikClient.class
-com\maxspeed\app\scheduler\GeofabrikScheduler.class
