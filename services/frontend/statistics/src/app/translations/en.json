@@ -1,0 +1,13 @@
+{
+  "nav": {
+    "home": "Home",
+    "statistics": "Statistics",
+    "edition": "Edition",
+    "wiki": "Wiki",
+    "language": "Language"
+  },
+  "statistics": {
+    "title": "Statistics",
+    "subtitle": "Evolution of maxspeed tags in France."
+  }
+}

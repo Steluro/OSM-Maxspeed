@@ -12,6 +12,8 @@ services:
     depends_on:
       home:
         condition: service_healthy
+      statistics:
+        condition: service_healthy
       statistics-api:
         condition: service_healthy
       edition-api:
@@ -40,6 +42,33 @@ services:
       timeout: 10s
       retries: 3
       start_period: 20s
+    networks:
+      - osm-maxspeed
+
+  # ---- Statistics frontend (Next.js) ----
+  statistics:
+    build:
+      context: ./services/frontend/statistics
+      dockerfile: Dockerfile
+    container_name: osm-maxspeed-statistics
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=${NODE_ENV}
+      - PORT=${STATISTICS_PORT}
+      - HOSTNAME=${STATISTICS_HOSTNAME}
+    expose:
+      - "${STATISTICS_PORT}"
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:${STATISTICS_PORT}/statistics"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    depends_on:
+      statistics-api:
+        condition: service_healthy
     networks:
       - osm-maxspeed
 
