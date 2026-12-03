@@ -1,7 +1,7 @@
 """Tests for the healthcheck endpoint."""
 
 from fastapi.testclient import TestClient
-from maxspeed_stats.main import create_app
+from maxspeed_api_statistics.main import create_app
 
 
 def test_healthcheck_returns_ok() -> None:

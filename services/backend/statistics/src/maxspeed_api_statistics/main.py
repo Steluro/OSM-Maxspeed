@@ -1,14 +1,14 @@
-"""FastAPI application entry point for the statistics service.
+"""FastAPI application entry point for the statistics API.
 
 Run locally from ``services/`` with::
 
-    uv run uvicorn maxspeed_stats.main:app --reload
+    uv run uvicorn maxspeed_api_statistics.main:app --reload
 """
 
 from fastapi import FastAPI
 
-from maxspeed_stats import __version__
-from maxspeed_stats.routers import health
+from maxspeed_api_statistics import __version__
+from maxspeed_api_statistics.routers import health
 
 
 def create_app() -> FastAPI:
@@ -21,7 +21,7 @@ def create_app() -> FastAPI:
         A fully configured FastAPI application.
     """
     application = FastAPI(
-        title="OSM-Maxspeed Stats API",
+        title="OSM-Maxspeed Statistics API",
         description="Statistics on the evolution of maxspeed tags in France.",
         version=__version__,
     )

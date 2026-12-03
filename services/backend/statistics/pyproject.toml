@@ -1,5 +1,5 @@
 [project]
-name = "maxspeed-stats"
+name = "maxspeed-api-statistics"
 version = "0.1.0"
 description = "Statistics API for the evolution of maxspeed tags in France."
 readme = "README.md"

@@ -12,7 +12,7 @@ services:
     depends_on:
       home:
         condition: service_healthy
-      stats-api:
+      statistics-api:
         condition: service_healthy
     networks:
       - osm-maxspeed
@@ -41,21 +41,21 @@ services:
     networks:
       - osm-maxspeed
 
-  # ---- Stats API backend (FastAPI) ----
-  stats-api:
+  # ---- Statistics API backend (FastAPI) ----
+  statistics-api:
     build:
-      context: ./services/backend/stats
+      context: ./services/backend/statistics
       dockerfile: Dockerfile
-    container_name: osm-maxspeed-stats-api
+    container_name: osm-maxspeed-statistics-api
     restart: unless-stopped
     env_file:
       - .env
     environment:
       - NODE_ENV=${NODE_ENV}
     expose:
-      - "${STATS_API_PORT}"
+      - "${STATISTICS_API_PORT}"
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:${STATS_API_PORT}/', timeout=2)"]
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:${STATISTICS_API_PORT}/', timeout=2)"]
       interval: 30s
       timeout: 10s
       retries: 3
