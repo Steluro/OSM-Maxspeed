@@ -16,10 +16,6 @@ import javax.xml.stream.XMLStreamReader;
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.StandardOpenOption;
 import java.util.zip.GZIPInputStream;
 import javax.xml.stream.XMLStreamException;
 
@@ -30,67 +26,74 @@ import javax.xml.stream.XMLStreamException;
 public class GeofabrikService {
 
     public final GeofabrikClient geofabrikClient;
+    private final HashMap<String, List<String>> ways = new HashMap<>();
 
     public Mono<Void> fetchZIP(){
         log.info("GeofabrikService fetchZIP");
         return geofabrikClient.get()
                 .flatMap(this::read).then();
-            }
+    }
 
     public Mono<Void> read(GZIPExport zip){
         log.info("GeofabrikService read");
         return Mono.fromRunnable(() -> {
-            
+            ways.clear();
             try(
                 InputStream byteStream = new ByteArrayInputStream(zip.content());
                 GZIPInputStream gzipStream = new GZIPInputStream(byteStream);
-                ){  
-                    HashMap<String, List<String>> ways = new HashMap<>();
-                    XMLInputFactory factory = XMLInputFactory.newInstance();
-                    XMLStreamReader reader = factory.createXMLStreamReader(gzipStream); 
-
-                    int i= 0;
-                    while(reader.hasNext() && i <30){
-                        
-                        int parentEvent = reader.next();                        
-                        if (parentEvent == XMLStreamConstants.START_ELEMENT) {
-                            String parentName = reader.getLocalName();
-
-                            if ("way".equals(parentName)){
-                                String id = reader.getAttributeValue(null,"id");
-                                String user = reader.getAttributeValue(null, "user");
-                                List<String> data = new ArrayList<>();
-                                data.add("user=" + user);
-
-                                while (reader.hasNext()) {
-                                    int childEvent = reader.next();
-                                    if (childEvent == XMLStreamConstants.END_ELEMENT
-                                            && "way".equals(reader.getLocalName())) {
-                                        break;
-                                    }
-                                    if (childEvent == XMLStreamConstants.START_ELEMENT
-                                            && "tag".equals(reader.getLocalName())) {
-
-                                        String key = reader.getAttributeValue(null, "k");
-
-                                        if ("maxspeed".equals(key) || "highway".equals(key)){
-                                            String value = reader.getAttributeValue(null,"v");
-                                            data.add(key + "=" + value);
-                                        }
-                                    }
-                                }     
-                                ways.put(id, data);
-                                i++;
-                            }           
+            ){
+                XMLInputFactory factory = XMLInputFactory.newInstance();
+                XMLStreamReader reader = factory.createXMLStreamReader(gzipStream);
+                try {
+                    int waysRead = 0;
+                    while(reader.hasNext() && waysRead < 30){
+                        if (readParent(reader)) {
+                            waysRead++;
                         }
                     }
-                    ways.forEach((id, data) -> log.info("way {}: {}", id, data));
+                } finally {
                     reader.close();
-               
+                }
+                ways.forEach((id, data) -> log.info("way {}: {}", id, data));
             } catch (IOException | XMLStreamException e){
-                e.printStackTrace();
+                throw new IllegalStateException("Unable to read Geofabrik OSM data", e);
             }
         });
+    }
+
+    private boolean readParent(XMLStreamReader reader) throws XMLStreamException {
+        int parentEvent = reader.next();
+        if (parentEvent == XMLStreamConstants.START_ELEMENT
+                && "way".equals(reader.getLocalName())) {
+            String id = reader.getAttributeValue(null, "id");
+            String user = reader.getAttributeValue(null, "user");
+            List<String> data = new ArrayList<>();
+            data.add("user=" + user);
+
+            readChild(reader, data);
+            ways.put(id, data);
+            return true;
+        }
+        return false;
+    }
+
+    private void readChild(XMLStreamReader reader, List<String> data) throws XMLStreamException {
+        while (reader.hasNext()) {
+            int childEvent = reader.next();
+            if (childEvent == XMLStreamConstants.END_ELEMENT
+                    && "way".equals(reader.getLocalName())) {
+                break;
+            }
+
+            if (childEvent == XMLStreamConstants.START_ELEMENT
+                    && "tag".equals(reader.getLocalName())) {
+                String key = reader.getAttributeValue(null, "k");
+                if ("maxspeed".equals(key) || "highway".equals(key)) {
+                    String value = reader.getAttributeValue(null, "v");
+                    data.add(key + "=" + value);
+                }
+            }
+        }
     }
 }
 
