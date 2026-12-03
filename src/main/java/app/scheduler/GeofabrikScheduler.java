@@ -13,9 +13,9 @@ public class GeofabrikScheduler {
 
     private final GeofabrikService geofabrikService;
 
-    @Scheduled(cron = "*/10 * * * * *", zone = "Europe/Paris")
+    @Scheduled(cron = "*/60 * * * * *", zone = "Europe/Paris")
     public void run() {
-        log.info("Geofabrik scheduler is starting");
-        geofabrikService.fetchData().block();
+        log.info("scheduler starts");
+        geofabrikService.fetchZIP().block();
     }
 }
