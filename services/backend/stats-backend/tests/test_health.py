@@ -1,7 +1,6 @@
 """Tests for the healthcheck endpoint."""
 
 from fastapi.testclient import TestClient
-
 from maxspeed_stats.main import create_app
 
 
