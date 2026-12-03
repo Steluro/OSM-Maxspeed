@@ -1,0 +1,28 @@
+{
+  "nav": {
+    "home": "Home",
+    "statistics": "Statistics",
+    "edition": "Edition",
+    "wiki": "Wiki",
+    "language": "Language"
+  },
+  "home": {
+    "title": "OSM Maxspeed",
+    "subtitle": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+    "statistics": {
+      "title": "Statistics",
+      "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "button": "View statistics"
+    },
+    "edition": {
+      "title": "Edition",
+      "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam.",
+      "button": "Go to edition"
+    },
+    "wiki": {
+      "title": "Wiki",
+      "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit.",
+      "button": "Open wiki"
+    }
+  }
+}
