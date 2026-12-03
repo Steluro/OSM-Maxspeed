@@ -14,6 +14,8 @@ services:
         condition: service_healthy
       statistics-api:
         condition: service_healthy
+      edition-api:
+        condition: service_healthy
     networks:
       - osm-maxspeed
 
@@ -56,6 +58,28 @@ services:
       - "${STATISTICS_API_PORT}"
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:${STATISTICS_API_PORT}/', timeout=2)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    networks:
+      - osm-maxspeed
+
+  # ---- Edition API backend (FastAPI) ----
+  edition-api:
+    build:
+      context: ./services/backend/edition
+      dockerfile: Dockerfile
+    container_name: osm-maxspeed-edition-api
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=${NODE_ENV}
+    expose:
+      - "${EDITION_API_PORT}"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:${EDITION_API_PORT}/', timeout=2)"]
       interval: 30s
       timeout: 10s
       retries: 3

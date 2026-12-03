@@ -1,13 +1,16 @@
 [project]
-name = "maxspeed-editor"
+name = "maxspeed-api-edition"
 version = "0.1.0"
-description = "Editing API to speed up completion of maxspeed tags."
+description = "Editing API to speed up completion of maxspeed tags and flag inconsistencies."
 readme = "README.md"
 authors = [
     { name = "Aloïs VINCENT", email = "alois.vincent@imt-atlantique.net" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "fastapi>=0.165.0",
+    "uvicorn[standard]>=0.54.0",
+]
 
 [build-system]
 requires = ["uv_build>=0.13.9,<0.14.0"]
