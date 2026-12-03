@@ -72,6 +72,33 @@ services:
     networks:
       - osm-maxspeed
 
+  # ---- Edition frontend (Next.js) ----
+  edition:
+    build:
+      context: ./services/frontend/edition
+      dockerfile: Dockerfile
+    container_name: osm-maxspeed-edition
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=${NODE_ENV}
+      - PORT=${EDITION_PORT}
+      - HOSTNAME=${EDITION_HOSTNAME}
+    expose:
+      - "${EDITION_PORT}"
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:${EDITION_PORT}/edition"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    depends_on:
+      edition-api:
+        condition: service_healthy
+    networks:
+      - osm-maxspeed
+
   # ---- Statistics API backend (FastAPI) ----
   statistics-api:
     build:
