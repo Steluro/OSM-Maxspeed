@@ -46,7 +46,7 @@ public class GeofabrikService {
                 XMLStreamReader reader = factory.createXMLStreamReader(gzipStream);
                 try {
                     int waysRead = 0;
-                    while(reader.hasNext() && waysRead < 30){
+                    while(reader.hasNext() && waysRead < 50){
                         if (readParent(reader)) {
                             waysRead++;
                         }

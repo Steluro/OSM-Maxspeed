@@ -19,7 +19,7 @@ public class GeofabrikClient {
         log.info("GeofabrikClient get");
         return geofabrikWebClient
                 .get()
-                .uri("/minute/007/397/966.osc.gz")
+                .uri("/minute/007/400/150.osc.gz")
                 .retrieve()
                 .bodyToMono(byte[].class)
                 .map(GZIPExport::new);
