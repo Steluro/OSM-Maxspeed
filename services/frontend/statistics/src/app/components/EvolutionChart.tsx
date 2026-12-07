@@ -60,45 +60,43 @@ export default function EvolutionChart() {
   };
 
   return (
-    <div className="text-center mb-5">
-      <LineChart
-        data={data}
-        margin={{ top: 20, right: 30, left: 0, bottom: 0 }}
-        width="100%"
-        height={400}
-      >
-        <CartesianGrid strokeDasharray="3 3" />
-        <XAxis
-          dataKey="timestamp"
-          type="number"
-          domain={["dataMin", "dataMax"]}
-          tickFormatter={formatTimestamp}
-          stroke="#848484"
-          tick={{ fontSize: 12 }}
-          interval={0}
-          allowDuplicatedCategory={true}
-        />
-        <YAxis stroke="#848484" />
-        <Tooltip
-          labelFormatter={formatTooltipTimestamp}
-          formatter={(value) => `${formatTooltipValue(value)}`}
-        />
-        <Legend />
-        <Line
-          type="monotone"
-          dataKey="highways"
-          stroke="#8884d8"
-          fill="#8884d8"
-          name={t("statistics.chart.highways")}
-        />
-        <Line
-          type="monotone"
-          dataKey="maxspeed"
-          stroke="#82ca9d"
-          fill="#82ca9d"
-          name={t("statistics.chart.maxspeed")}
-        />
-      </LineChart>
-    </div>
+    <LineChart
+      data={data}
+      margin={{ top: 20, right: 30, left: 0, bottom: 0 }}
+      width="100%"
+      height={400}
+    >
+      <CartesianGrid strokeDasharray="3 3" />
+      <XAxis
+        dataKey="timestamp"
+        type="number"
+        domain={["dataMin", "dataMax"]}
+        tickFormatter={formatTimestamp}
+        stroke="#848484"
+        tick={{ fontSize: 12 }}
+        interval={0}
+        allowDuplicatedCategory={true}
+      />
+      <YAxis stroke="#848484" />
+      <Tooltip
+        labelFormatter={formatTooltipTimestamp}
+        formatter={(value) => `${formatTooltipValue(value)}`}
+      />
+      <Legend />
+      <Line
+        type="monotone"
+        dataKey="highways"
+        stroke="#8884d8"
+        fill="#8884d8"
+        name={t("statistics.chart.highways")}
+      />
+      <Line
+        type="monotone"
+        dataKey="maxspeed"
+        stroke="#82ca9d"
+        fill="#82ca9d"
+        name={t("statistics.chart.maxspeed")}
+      />
+    </LineChart>
   );
 }

@@ -16,7 +16,9 @@
     "react-bootstrap": "^2.10.10",
     "react-dom": "19.3.0",
     "react-i18next": "^18.0.3",
-    "recharts": "^3.11.3"
+    "react-simple-maps": "^5.0.5",
+    "recharts": "^3.11.3",
+    "topojson-client": "^3.1.0"
   },
   "devDependencies": {
     "@types/i18next": "^12.1.0",

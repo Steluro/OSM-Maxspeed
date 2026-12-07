@@ -1,0 +1,23 @@
+/* Map chart specific styles */
+
+.map-region {
+  cursor: pointer;
+}
+
+.map-region:hover {
+  stroke: #494949;
+  stroke-width: 5;
+}
+
+.map-tooltip {
+  position: fixed;
+  padding: 6px 10px;
+  background: rgba(20, 20, 20, 0.9);
+  color: #fff;
+  border-radius: 4px;
+  font-size: 12px;
+  pointer-events: none;
+  z-index: 10;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
