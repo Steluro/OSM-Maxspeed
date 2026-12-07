@@ -8,6 +8,10 @@
   },
   "statistics": {
     "title": "Statistics",
-    "subtitle": "Evolution of maxspeed tags in France."
+    "subtitle": "Evolution of maxspeed tags in France.",
+    "chart": {
+      "highways": "Highways",
+      "maxspeed": "Maxspeed"
+    }
   }
 }

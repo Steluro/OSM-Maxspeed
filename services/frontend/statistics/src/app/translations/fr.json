@@ -8,6 +8,10 @@
   },
   "statistics": {
     "title": "Statistiques",
-    "subtitle": "Évolution des tags maxspeed en France."
+    "subtitle": "Évolution des tags maxspeed en France.",
+    "chart": {
+      "highways": "Routes",
+      "maxspeed": "Limites de vitesse"
+    }
   }
 }

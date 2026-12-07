@@ -1,0 +1,104 @@
+"use client";
+
+import { useTranslation } from "react-i18next";
+import {
+  LineChart,
+  Line,
+  CartesianGrid,
+  Tooltip,
+  XAxis,
+  YAxis,
+  Legend,
+} from "recharts";
+
+const data = [
+  { timestamp: 1072915200000, highways: 1000, maxspeed: 500 },
+  { timestamp: 1104537600000, highways: 1050, maxspeed: 530 },
+  { timestamp: 1136160000000, highways: 1100, maxspeed: 560 },
+  { timestamp: 1167609600000, highways: 1150, maxspeed: 590 },
+  { timestamp: 1199145600000, highways: 1200, maxspeed: 620 },
+  { timestamp: 1230768000000, highways: 1250, maxspeed: 650 },
+  { timestamp: 1262304000000, highways: 1300, maxspeed: 680 },
+  { timestamp: 1293840000000, highways: 1350, maxspeed: 710 },
+  { timestamp: 1325376000000, highways: 1400, maxspeed: 740 },
+  { timestamp: 1356998400000, highways: 1450, maxspeed: 770 },
+  { timestamp: 1388534400000, highways: 1500, maxspeed: 800 },
+  { timestamp: 1420070400000, highways: 1550, maxspeed: 830 },
+  { timestamp: 1451606400000, highways: 1600, maxspeed: 860 },
+  { timestamp: 1483228800000, highways: 1650, maxspeed: 890 },
+  { timestamp: 1514764800000, highways: 1700, maxspeed: 920 },
+  { timestamp: 1546300800000, highways: 1750, maxspeed: 950 },
+  { timestamp: 1577836800000, highways: 1800, maxspeed: 980 },
+  { timestamp: 1609459200000, highways: 1850, maxspeed: 1010 },
+  { timestamp: 1640995200000, highways: 1900, maxspeed: 1040 },
+  { timestamp: 1672531200000, highways: 1950, maxspeed: 1070 },
+  { timestamp: 1704067200000, highways: 2000, maxspeed: 1100 },
+  { timestamp: 1735689600000, highways: 2050, maxspeed: 1130 },
+];
+
+export default function EvolutionChart() {
+  const { t, i18n } = useTranslation();
+  const language = i18n.language as string;
+
+  const formatTimestamp = (value: number) => {
+    return new Date(value).toLocaleDateString(language, {
+      year: "numeric",
+    });
+  };
+
+  const formatTooltipTimestamp = (label: React.ReactNode) => {
+    const timestamp = typeof label === "number" ? label : 0;
+    return new Date(timestamp).toLocaleDateString(language, {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    });
+  };
+
+  const formatTooltipValue = (value: any) => {
+    return value.toLocaleString(language);
+  };
+
+  return (
+    <div className="text-center mb-5">
+      <LineChart
+        data={data}
+        margin={{ top: 20, right: 30, left: 0, bottom: 0 }}
+        width="100%"
+        height={400}
+      >
+        <CartesianGrid strokeDasharray="3 3" />
+        <XAxis
+          dataKey="timestamp"
+          type="number"
+          domain={["dataMin", "dataMax"]}
+          tickFormatter={formatTimestamp}
+          stroke="#848484"
+          tick={{ fontSize: 12 }}
+          interval={0}
+          allowDuplicatedCategory={true}
+        />
+        <YAxis stroke="#848484" />
+        <Tooltip
+          labelFormatter={formatTooltipTimestamp}
+          formatter={(value) => `${formatTooltipValue(value)}`}
+        />
+        <Legend />
+        <Line
+          type="monotone"
+          dataKey="highways"
+          stroke="#8884d8"
+          fill="#8884d8"
+          name={t("statistics.chart.highways")}
+        />
+        <Line
+          type="monotone"
+          dataKey="maxspeed"
+          stroke="#82ca9d"
+          fill="#82ca9d"
+          name={t("statistics.chart.maxspeed")}
+        />
+      </LineChart>
+    </div>
+  );
+}
