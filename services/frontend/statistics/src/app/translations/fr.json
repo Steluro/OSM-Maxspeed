@@ -12,6 +12,19 @@
     "chart": {
       "highways": "Routes",
       "maxspeed": "Limites de vitesse"
+    },
+    "topContributors": {
+      "title": "Meilleurs contributeurs",
+      "username": "Utilisateur",
+      "contributions": "Contributions",
+      "loading": "Chargement…"
+    },
+    "latestContributors": {
+      "title": "Dernières contributions",
+      "wayId": "ID voie",
+      "oldMaxspeed": "Ancienne limitation",
+      "newMaxspeed": "Nouvelle limitation",
+      "loading": "Chargement…"
     }
   }
 }

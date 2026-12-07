@@ -12,6 +12,19 @@
     "chart": {
       "highways": "Highways",
       "maxspeed": "Maxspeed"
+    },
+    "topContributors": {
+      "title": "Top contributors",
+      "username": "Username",
+      "contributions": "Contributions",
+      "loading": "Loading…"
+    },
+    "latestContributors": {
+      "title": "Latest contributions",
+      "wayId": "Way id",
+      "oldMaxspeed": "Old maxspeed",
+      "newMaxspeed": "New maxspeed",
+      "loading": "Loading…"
     }
   }
 }
