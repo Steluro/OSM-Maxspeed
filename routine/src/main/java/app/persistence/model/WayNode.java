@@ -1,5 +1,7 @@
-package app.persistence.model;
+package com.maxspeed.app.persistence.model;
 
+import com.maxspeed.app.persistence.model.Way;
+import com.maxspeed.app.persistence.model.Node;
 import jakarta.persistence.*;
 import lombok.*;
 

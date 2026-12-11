@@ -1,5 +1,7 @@
-package app.persistence.model;
+package com.maxspeed.app.persistence.model;
 
+import com.maxspeed.app.persistence.model.Way;
+import com.maxspeed.app.persistence.model.Node;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -21,7 +23,7 @@ public class ContributionFragment {
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "contribution_id")
-    private Contribution contribution;
+    private com.maxspeed.app.persistence.model.Contribution contribution;
 
     private Integer oldmaxspeed;
 

@@ -1,6 +1,6 @@
-package app.persistence.repository;
+package com.maxspeed.app.persistence.repository;
 
-import app.persistence.model.ContributionFragment;
+import com.maxspeed.app.persistence.model.ContributionFragment;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface ContributionFragmentRepository extends JpaRepository<ContributionFragment, Long> {

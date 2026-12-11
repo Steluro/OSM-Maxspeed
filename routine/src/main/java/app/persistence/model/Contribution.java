@@ -1,4 +1,4 @@
-package app.persistence.model;
+package com.maxspeed.app.persistence.model;
 
 import jakarta.persistence.*;
 import lombok.*;
