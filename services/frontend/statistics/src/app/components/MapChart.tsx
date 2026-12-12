@@ -229,7 +229,6 @@ export default function MapChart() {
 
   return (
     <div className="map-container" onMouseMove={handleMouseMove}>
-      <h2 className="stat-title">{t("statistics.chart.map.title")}</h2>
       {selectedRegion && (
         <Button
           className="back-button"

@@ -14,21 +14,31 @@ export default function Statistics() {
 
   return (
     <Container className="py-5">
-      <Row className="mb-4">
+      <Row className="mb-5">
         <Col lg={8}>
+          <h2 className="stat-title">
+            {t("statistics.chart.evolution.title")}
+          </h2>
           <EvolutionChart />
         </Col>
         <Col lg={4}>
+          <h2 className="stat-title">
+            {t("statistics.chart.map.title")}
+          </h2>
           <MapChart />
         </Col>
       </Row>
-      <Row className="mb-4">
-        <Col lg={6}>
-          <h2 className="stat-title">{t("statistics.topContributors.title")}</h2>
+      <Row className="mb-5 gx-5">
+        <Col lg={5}>
+          <h2 className="stat-title">
+            {t("statistics.topContributors.title")}
+          </h2>
           <TopContributors />
         </Col>
-        <Col lg={6}>
-          <h2 className="stat-title">{t("statistics.latestContributors.title")}</h2>
+        <Col lg={7}>
+          <h2 className="stat-title">
+            {t("statistics.latestContributors.title")}
+          </h2>
           <LatestContributions />
         </Col>
       </Row>

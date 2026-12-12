@@ -78,7 +78,6 @@ export default function EvolutionChart() {
 
   return (
     <div className="evolution-container">
-      <h2 className="stat-title">{t("statistics.chart.evolution.title")}</h2>
       {mounted && (
         <>
           <LineChart

@@ -32,5 +32,12 @@
       "newMaxspeed": "Nouvelle limitation",
       "loading": "Chargement…"
     }
+  },
+  "pagination": {
+    "showing": "{{from}} à {{to}} sur {{total}}",
+    "first": "Début",
+    "prev": "Précédent",
+    "next": "Suivant",
+    "last": "Dernière"
   }
 }

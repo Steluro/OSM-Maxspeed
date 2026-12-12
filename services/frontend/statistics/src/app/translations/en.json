@@ -32,5 +32,12 @@
       "newMaxspeed": "New maxspeed",
       "loading": "Loading…"
     }
+  },
+  "pagination": {
+    "showing": "Showing {{from}}–{{to}} of {{total}} entries",
+    "first": "First",
+    "prev": "Previous",
+    "next": "Next",
+    "last": "Last"
   }
 }
