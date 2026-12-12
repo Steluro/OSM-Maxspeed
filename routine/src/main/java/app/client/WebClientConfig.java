@@ -9,6 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.reactive.function.client.WebClient;
 import org.springframework.web.reactive.function.client.ExchangeFilterFunction;
 import org.springframework.http.client.reactive.ReactorClientHttpConnector;
+import org.springframework.beans.factory.annotation.Value;
 import reactor.netty.http.client.HttpClient;
 
 @Slf4j
@@ -16,9 +17,10 @@ import reactor.netty.http.client.HttpClient;
 public class WebClientConfig {
 
     @Bean
-    public WebClient geofabrikWebClient() {
+    public WebClient geofabrikWebClient(
+            @Value("${geofabrik.base-url}") String baseUrl) {
         return WebClient.builder()
-                .baseUrl("https://planet.openstreetmap.org/replication")
+                .baseUrl(baseUrl)
                 .clientConnector(new ReactorClientHttpConnector(
                         HttpClient.create().followRedirect(true)))
                 .defaultHeader(HttpHeaders.USER_AGENT, "MaxSpeedApp/1.0 ossama.el-hadary@imt-atlantique.net")
