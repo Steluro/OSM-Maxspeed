@@ -54,6 +54,7 @@ export default function EvolutionChart() {
   const language = i18n.language as string;
   const [data, setData] = useState<EvolutionPoint[]>([]);
   const [loading, setLoading] = useState(true);
+  const [mounted, setMounted] = useState(false);
 
   // Simulate an asynchronous data fetch (placeholder data).
   useEffect(() => {
@@ -62,6 +63,11 @@ export default function EvolutionChart() {
       setLoading(false);
     }, 900);
     return () => clearTimeout(timer);
+  }, []);
+
+  // Mark the component as mounted once it has hydrated on the client.
+  useEffect(() => {
+    setMounted(true);
   }, []);
 
   const formatTimestamp = (value: number) => {
@@ -73,72 +79,77 @@ export default function EvolutionChart() {
   return (
     <div className="evolution-container">
       <h2 className="stat-title">{t("statistics.chart.evolution.title")}</h2>
-      <LineChart
-        data={data}
-        margin={{ top: 20, right: 30, left: 0, bottom: 0 }}
-        width="100%"
-        height={400}
-      >
-        <CartesianGrid strokeDasharray="3 3" />
-        <XAxis
-          dataKey="timestamp"
-          type="number"
-          domain={["dataMin", "dataMax"]}
-          tickFormatter={formatTimestamp}
-          stroke="#848484"
-        />
-        <YAxis stroke="#848484" />
-        <Tooltip
-          content={({ active, coordinate, label, payload }) => {
-            if (!active || !coordinate || !payload?.length) return null;
-            const dateLabel =
-              typeof label === "number"
-                ? new Date(label).toLocaleDateString(language, {
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                  })
-                : String(label ?? "");
-            const formatValue = (value: any) => value.toLocaleString(language);
+      {mounted && (
+        <>
+          <LineChart
+            data={data}
+            margin={{ top: 20, right: 30, left: 0, bottom: 0 }}
+            width="100%"
+            height={400}
+          >
+            <CartesianGrid strokeDasharray="3 3" />
+            <XAxis
+              dataKey="timestamp"
+              type="number"
+              domain={["dataMin", "dataMax"]}
+              tickFormatter={formatTimestamp}
+              stroke="#848484"
+            />
+            <YAxis stroke="#848484" />
+            <Tooltip
+              content={({ active, coordinate, label, payload }) => {
+                if (!active || !coordinate || !payload?.length) return null;
+                const dateLabel =
+                  typeof label === "number"
+                    ? new Date(label).toLocaleDateString(language, {
+                        year: "numeric",
+                        month: "long",
+                        day: "numeric",
+                      })
+                    : String(label ?? "");
+                const formatValue = (value: any) =>
+                  value.toLocaleString(language);
 
-            return (
-              <div className="stat-tooltip">
-                <div className="stat-tooltip-label">{dateLabel}</div>
-                {payload.map((entry) => (
-                  <div key={entry.name} className="stat-tooltip-item">
-                    <span
-                      className="stat-tooltip-color"
-                      style={{ backgroundColor: entry.color }}
-                    />
-                    <span>
-                      {entry.name}: {formatValue(entry.value)}
-                    </span>
+                return (
+                  <div className="stat-tooltip">
+                    <div className="stat-tooltip-label">{dateLabel}</div>
+                    {payload.map((entry) => (
+                      <div key={entry.name} className="stat-tooltip-item">
+                        <span
+                          className="stat-tooltip-color"
+                          style={{ backgroundColor: entry.color }}
+                        />
+                        <span>
+                          {entry.name}: {formatValue(entry.value)}
+                        </span>
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
-            );
-          }}
-        />
-        <Legend />
-        <Line
-          type="monotone"
-          dataKey="highways"
-          stroke="var(--bs-secondary)"
-          fill="var(--bs-secondary)"
-          name={t("statistics.chart.highways")}
-        />
-        <Line
-          type="monotone"
-          dataKey="maxspeed"
-          stroke="var(--bs-primary)"
-          fill="var(--bs-primary)"
-          name={t("statistics.chart.maxspeed")}
-        />
-      </LineChart>
-      {loading && (
-        <div className="evolution-loading-overlay">
-          <Spinner animation="border" className="text-primary" />
-        </div>
+                );
+              }}
+            />
+            <Legend />
+            <Line
+              type="monotone"
+              dataKey="highways"
+              stroke="var(--bs-secondary)"
+              fill="var(--bs-secondary)"
+              name={t("statistics.chart.highways")}
+            />
+            <Line
+              type="monotone"
+              dataKey="maxspeed"
+              stroke="var(--bs-primary)"
+              fill="var(--bs-primary)"
+              name={t("statistics.chart.maxspeed")}
+            />
+          </LineChart>
+          {loading && (
+            <div className="evolution-loading-overlay">
+              <Spinner animation="border" className="text-primary" />
+            </div>
+          )}
+        </>
       )}
     </div>
   );
