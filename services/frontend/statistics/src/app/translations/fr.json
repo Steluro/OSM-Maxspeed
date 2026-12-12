@@ -3,15 +3,21 @@
     "home": "Accueil",
     "statistics": "Statistiques",
     "edition": "Édition",
-    "wiki": "Wiki",
-    "language": "Langue"
+    "wiki": "Wiki"
   },
   "statistics": {
-    "title": "Statistiques",
-    "subtitle": "Évolution des tags maxspeed en France.",
     "chart": {
       "highways": "Routes",
-      "maxspeed": "Limites de vitesse"
+      "maxspeed": "Routes avec limitation de vitesse",
+      "loading": "Chargement…",
+      "back": "Retour aux régions",
+      "france": "France",
+      "evolution": {
+        "title": "Évolution des limitations de vitesse en France"
+      },
+      "map": {
+        "title": "Couverture"
+      }
     },
     "topContributors": {
       "title": "Meilleurs contributeurs",

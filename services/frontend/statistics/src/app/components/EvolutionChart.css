@@ -1,0 +1,24 @@
+/* Evolution chart specific styles */
+
+.evolution-container {
+  position: relative;
+  width: 100%;
+}
+
+.evolution-loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+
+.evolution-loading-overlay .spinner-border {
+  width: 4rem;
+  height: 4rem;
+}

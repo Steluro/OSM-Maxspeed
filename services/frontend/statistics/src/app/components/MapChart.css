@@ -1,23 +1,55 @@
 /* Map chart specific styles */
 
-.map-region {
+.map-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.map-area {
   cursor: pointer;
 }
 
-.map-region:hover {
-  stroke: #494949;
+.map-area:hover {
+  stroke: var(--bs-primary);
   stroke-width: 5;
 }
 
-.map-tooltip {
-  position: fixed;
-  padding: 6px 10px;
-  background: rgba(20, 20, 20, 0.9);
-  color: #fff;
-  border-radius: 4px;
-  font-size: 12px;
-  pointer-events: none;
+.back-button {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
   z-index: 10;
-  white-space: nowrap;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.map-label {
+  position: absolute;
+  top: 44px;
+  left: 8px;
+  z-index: 10;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--bs-body-color);
+  background: rgba(255, 255, 255, 0.85);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.map-loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+
+.map-loading-overlay .spinner-border {
+  width: 4rem;
+  height: 4rem;
 }

@@ -24,11 +24,11 @@ export default function Statistics() {
       </Row>
       <Row className="mb-4">
         <Col lg={6}>
-          <h2>{t("statistics.topContributors.title")}</h2>
+          <h2 className="stat-title">{t("statistics.topContributors.title")}</h2>
           <TopContributors />
         </Col>
         <Col lg={6}>
-          <h2>{t("statistics.latestContributors.title")}</h2>
+          <h2 className="stat-title">{t("statistics.latestContributors.title")}</h2>
           <LatestContributions />
         </Col>
       </Row>

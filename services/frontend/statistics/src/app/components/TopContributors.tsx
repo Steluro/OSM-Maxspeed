@@ -45,14 +45,23 @@ export default function TopContributors() {
       <thead>
         <tr>
           <th>{t("statistics.topContributors.username")}</th>
-          <th>{t("statistics.topContributors.contributions")}</th>
+          <th style={{ width: "30%", textAlign: "end" }}>
+            {t("statistics.topContributors.contributions")}
+          </th>
         </tr>
       </thead>
       <tbody>
         {data.map((contributor) => (
           <tr key={contributor.username}>
             <td>{contributor.username}</td>
-            <td>{contributor.contributions.toLocaleString()}</td>
+            <td
+              style={{
+                width: "30%",
+                textAlign: "end",
+              }}
+            >
+              {contributor.contributions.toLocaleString()}
+            </td>
           </tr>
         ))}
       </tbody>

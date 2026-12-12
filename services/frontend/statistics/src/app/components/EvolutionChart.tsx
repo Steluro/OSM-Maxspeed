@@ -1,6 +1,8 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Spinner } from "react-bootstrap";
 import {
   LineChart,
   Line,
@@ -9,9 +11,20 @@ import {
   XAxis,
   YAxis,
   Legend,
+  TooltipContentProps,
 } from "recharts";
 
-const data = [
+import "./EvolutionChart.css";
+
+type EvolutionPoint = {
+  timestamp: number;
+  highways: number;
+  maxspeed: number;
+};
+
+// Mock data: evolution of highways and maxspeed over time (mock data)
+// until a real statistics data source is wired up.
+const MOCK_EVOLUTION_DATA: EvolutionPoint[] = [
   { timestamp: 1072915200000, highways: 1000, maxspeed: 500 },
   { timestamp: 1104537600000, highways: 1050, maxspeed: 530 },
   { timestamp: 1136160000000, highways: 1100, maxspeed: 560 },
@@ -39,6 +52,17 @@ const data = [
 export default function EvolutionChart() {
   const { t, i18n } = useTranslation();
   const language = i18n.language as string;
+  const [data, setData] = useState<EvolutionPoint[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  // Simulate an asynchronous data fetch (placeholder data).
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setData(MOCK_EVOLUTION_DATA);
+      setLoading(false);
+    }, 900);
+    return () => clearTimeout(timer);
+  }, []);
 
   const formatTimestamp = (value: number) => {
     return new Date(value).toLocaleDateString(language, {
@@ -46,57 +70,76 @@ export default function EvolutionChart() {
     });
   };
 
-  const formatTooltipTimestamp = (label: React.ReactNode) => {
-    const timestamp = typeof label === "number" ? label : 0;
-    return new Date(timestamp).toLocaleDateString(language, {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    });
-  };
-
-  const formatTooltipValue = (value: any) => {
-    return value.toLocaleString(language);
-  };
-
   return (
-    <LineChart
-      data={data}
-      margin={{ top: 20, right: 30, left: 0, bottom: 0 }}
-      width="100%"
-      height={400}
-    >
-      <CartesianGrid strokeDasharray="3 3" />
-      <XAxis
-        dataKey="timestamp"
-        type="number"
-        domain={["dataMin", "dataMax"]}
-        tickFormatter={formatTimestamp}
-        stroke="#848484"
-        tick={{ fontSize: 12 }}
-        interval={0}
-        allowDuplicatedCategory={true}
-      />
-      <YAxis stroke="#848484" />
-      <Tooltip
-        labelFormatter={formatTooltipTimestamp}
-        formatter={(value) => `${formatTooltipValue(value)}`}
-      />
-      <Legend />
-      <Line
-        type="monotone"
-        dataKey="highways"
-        stroke="#8884d8"
-        fill="#8884d8"
-        name={t("statistics.chart.highways")}
-      />
-      <Line
-        type="monotone"
-        dataKey="maxspeed"
-        stroke="#82ca9d"
-        fill="#82ca9d"
-        name={t("statistics.chart.maxspeed")}
-      />
-    </LineChart>
+    <div className="evolution-container">
+      <h2 className="stat-title">{t("statistics.chart.evolution.title")}</h2>
+      <LineChart
+        data={data}
+        margin={{ top: 20, right: 30, left: 0, bottom: 0 }}
+        width="100%"
+        height={400}
+      >
+        <CartesianGrid strokeDasharray="3 3" />
+        <XAxis
+          dataKey="timestamp"
+          type="number"
+          domain={["dataMin", "dataMax"]}
+          tickFormatter={formatTimestamp}
+          stroke="#848484"
+        />
+        <YAxis stroke="#848484" />
+        <Tooltip
+          content={({ active, coordinate, label, payload }) => {
+            if (!active || !coordinate || !payload?.length) return null;
+            const dateLabel =
+              typeof label === "number"
+                ? new Date(label).toLocaleDateString(language, {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                  })
+                : String(label ?? "");
+            const formatValue = (value: any) => value.toLocaleString(language);
+
+            return (
+              <div className="stat-tooltip">
+                <div className="stat-tooltip-label">{dateLabel}</div>
+                {payload.map((entry) => (
+                  <div key={entry.name} className="stat-tooltip-item">
+                    <span
+                      className="stat-tooltip-color"
+                      style={{ backgroundColor: entry.color }}
+                    />
+                    <span>
+                      {entry.name}: {formatValue(entry.value)}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            );
+          }}
+        />
+        <Legend />
+        <Line
+          type="monotone"
+          dataKey="highways"
+          stroke="var(--bs-secondary)"
+          fill="var(--bs-secondary)"
+          name={t("statistics.chart.highways")}
+        />
+        <Line
+          type="monotone"
+          dataKey="maxspeed"
+          stroke="var(--bs-primary)"
+          fill="var(--bs-primary)"
+          name={t("statistics.chart.maxspeed")}
+        />
+      </LineChart>
+      {loading && (
+        <div className="evolution-loading-overlay">
+          <Spinner animation="border" className="text-primary" />
+        </div>
+      )}
+    </div>
   );
 }
