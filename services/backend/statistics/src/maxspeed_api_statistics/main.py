@@ -5,10 +5,26 @@ Run locally from ``services/`` with::
     uv run uvicorn maxspeed_api_statistics.main:app --reload
 """
 
+from collections.abc import AsyncGenerator
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 
 from maxspeed_api_statistics import __version__
-from maxspeed_api_statistics.routers import health
+from maxspeed_api_statistics.db import get_engine
+from maxspeed_api_statistics.routers import health, statistics
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncGenerator[None, None]:
+    """Close the database connections when the application stops.
+
+    Yields:
+        Control to the running application.
+    """
+    yield
+    if get_engine.cache_info().currsize:  # only if the engine was ever created
+        await get_engine().dispose()
 
 
 def create_app() -> FastAPI:
@@ -24,8 +40,10 @@ def create_app() -> FastAPI:
         title="OSM-Maxspeed Statistics API",
         description="Statistics on the evolution of maxspeed tags in France.",
         version=__version__,
+        lifespan=lifespan,
     )
     application.include_router(health.router)
+    application.include_router(statistics.router)
     return application
 
 
