@@ -3,11 +3,41 @@
     "home": "Home",
     "statistics": "Statistics",
     "edition": "Edition",
-    "wiki": "Wiki",
-    "language": "Language"
+    "wiki": "Wiki"
   },
   "statistics": {
-    "title": "Statistics",
-    "subtitle": "Evolution of maxspeed tags in France."
+    "chart": {
+      "highways": "Highways",
+      "maxspeed": "Highways with maxspeed",
+      "loading": "Loading…",
+      "back": "Back to regions",
+      "france": "France",
+      "evolution": {
+        "title": "Evolution of maxspeed tags in France"
+      },
+      "map": {
+        "title": "Maxspeed coverage"
+      }
+    },
+    "topContributors": {
+      "title": "Top contributors",
+      "username": "Username",
+      "contributions": "Contributions",
+      "loading": "Loading…"
+    },
+    "latestContributors": {
+      "title": "Latest contributions",
+      "wayId": "Way id",
+      "oldMaxspeed": "Old maxspeed",
+      "newMaxspeed": "New maxspeed",
+      "loading": "Loading…"
+    }
+  },
+  "pagination": {
+    "showing": "Showing {{from}}–{{to}} of {{total}} entries",
+    "first": "First",
+    "prev": "Previous",
+    "next": "Next",
+    "last": "Last"
   }
 }

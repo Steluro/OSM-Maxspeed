@@ -3,12 +3,9 @@
     "home": "Accueil",
     "statistics": "Statistiques",
     "edition": "Édition",
-    "wiki": "Wiki",
-    "language": "Langue"
+    "wiki": "Wiki"
   },
   "home": {
-    "title": "OSM Maxspeed",
-    "subtitle": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     "statistics": {
       "title": "Statistiques",
       "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",

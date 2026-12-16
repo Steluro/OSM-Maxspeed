@@ -3,11 +3,41 @@
     "home": "Accueil",
     "statistics": "Statistiques",
     "edition": "Édition",
-    "wiki": "Wiki",
-    "language": "Langue"
+    "wiki": "Wiki"
   },
   "statistics": {
-    "title": "Statistiques",
-    "subtitle": "Évolution des tags maxspeed en France."
+    "chart": {
+      "highways": "Routes",
+      "maxspeed": "Routes avec un label `maxspeed`",
+      "loading": "Chargement…",
+      "back": "Retour aux régions",
+      "france": "France",
+      "evolution": {
+        "title": "Évolution des labels `maxspeed` en France"
+      },
+      "map": {
+        "title": "Couverture géographique"
+      }
+    },
+    "topContributors": {
+      "title": "Meilleurs contributeurs",
+      "username": "Utilisateur",
+      "contributions": "Contributions",
+      "loading": "Chargement…"
+    },
+    "latestContributors": {
+      "title": "Dernières contributions",
+      "wayId": "ID voie",
+      "oldMaxspeed": "Ancienne limitation",
+      "newMaxspeed": "Nouvelle limitation",
+      "loading": "Chargement…"
+    }
+  },
+  "pagination": {
+    "showing": "{{from}} à {{to}} sur {{total}}",
+    "first": "Début",
+    "prev": "Précédent",
+    "next": "Suivant",
+    "last": "Dernière"
   }
 }
