@@ -118,6 +118,11 @@ services:
       timeout: 10s
       retries: 3
       start_period: 20s
+    depends_on:
+      postgres:
+        condition: service_healthy
+      app:
+        condition: service_started
     networks:
       - osm-maxspeed
 
